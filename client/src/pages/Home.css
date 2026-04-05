@@ -1038,7 +1038,7 @@
 .stat-number {
   font-size: 2.8rem;
   font-weight: 900;
-  color: var(--text-primary);
+  color: #1a1a2e;
   letter-spacing: -0.02em;
   line-height: 1;
   margin-bottom: 8px;
@@ -1050,7 +1050,7 @@
 
 .stat-label {
   font-size: 14px;
-  color: var(--text-secondary);
+  color: #4b5563;
   font-weight: 500;
 }
 
