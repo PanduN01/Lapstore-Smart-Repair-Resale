@@ -1,0 +1,206 @@
+.my-repair-bookings {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding: 100px 40px 60px;
+}
+
+.my-repair-bookings h1 {
+  color: var(--text-primary);
+  margin-bottom: 30px;
+  font-size: 32px;
+}
+
+.bookings-list {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.booking-card {
+  background: var(--bg-secondary);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.booking-header h3 {
+  color: var(--text-primary);
+  font-size: 22px;
+  margin: 0;
+}
+
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.booking-details p {
+  color: var(--text-secondary);
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.price-proposal {
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 12px;
+  border: 2px solid #3b82f6;
+}
+
+.proposal-header h4 {
+  color: #3b82f6;
+  margin: 0 0 15px 0;
+  font-size: 16px;
+}
+
+.proposal-details {
+  margin-bottom: 15px;
+}
+
+.estimated-price {
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.tech-message {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.proposal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.approve-btn, .cancel-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.approve-btn {
+  background: #10b981;
+  color: white;
+}
+
+.approve-btn:hover {
+  background: #059669;
+}
+
+.cancel-btn {
+  background: #ef4444;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #dc2626;
+}
+
+.approved-info, .cancelled-info, .completed-info {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.approved-info {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid #10b981;
+  color: #059669;
+}
+
+.cancelled-info {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  color: #dc2626;
+}
+
+.completed-info {
+  background: rgba(5, 150, 105, 0.1);
+  border: 1px solid #059669;
+  color: #047857;
+}
+
+.price-info {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.pay-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.pay-btn:hover {
+  opacity: 0.9;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px;
+  color: var(--text-secondary);
+}
+
+.empty-state p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.book-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.book-btn:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .my-repair-bookings {
+    padding: 60px 20px;
+  }
+
+  .booking-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .proposal-actions {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "laptop-selling-repair-booking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full stack application with server and client",
+  "scripts": {
+    "server": "cd Server && npm run dev",
+    "client": "cd client && npm start",
+    "dev": "node node_modules/concurrently/dist/bin/concurrently.js \"npm run server\" \"npm run client\"",
+    "install-all": "npm install && cd Server && npm install && cd ../client && npm install"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "react-scripts": "^0.0.0"
+  }
+}

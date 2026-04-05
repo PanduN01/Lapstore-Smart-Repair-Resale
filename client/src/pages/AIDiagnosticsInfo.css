@@ -1,0 +1,226 @@
+/* ═══════════════════════════════════════
+   AI DIAGNOSTICS INFO — PREMIUM UI
+   ═══════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+.aidi-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* NAV */
+.aidi-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 40px; background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky; top: 0; z-index: 100;
+}
+
+.aidi-nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; font-size: 18px; font-weight: 800; color: var(--text-primary);
+}
+
+.aidi-logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 18px;
+}
+
+.aidi-accent { color: #818cf8; }
+
+.aidi-back-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 20px; background: var(--bg-tertiary);
+  border: 1px solid var(--border-color); border-radius: 10px;
+  color: var(--text-secondary); font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.3s;
+}
+
+.aidi-back-btn:hover { border-color: rgba(99,102,241,0.3); color: var(--text-primary); }
+
+/* HERO */
+.aidi-hero {
+  position: relative; padding: 80px 40px 60px;
+  text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 40%, #16213e 70%, #0f3460 100%);
+}
+
+.aidi-hero-orb {
+  position: absolute; border-radius: 50%; filter: blur(25px); opacity: 0.4;
+  animation: aidiOrb 8s ease-in-out infinite; contain: strict;
+}
+
+.aidi-orb-1 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(168,85,247,0.5), transparent); top: -60px; right: 10%; }
+.aidi-orb-2 { width: 250px; height: 250px; background: radial-gradient(circle, rgba(6,182,212,0.4), transparent); bottom: -40px; left: 15%; animation-delay: -3s; }
+.aidi-orb-3 { width: 200px; height: 200px; background: radial-gradient(circle, rgba(99,102,241,0.4), transparent); top: 40%; left: 5%; animation-delay: -5s; }
+
+@keyframes aidiOrb { 0%,100% { transform: translate(0,0); } 50% { transform: translate(15px,-20px); } }
+
+.aidi-hero-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+
+.aidi-hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.3);
+  color: #c4b5fd; padding: 8px 20px; border-radius: 50px;
+  font-size: 13px; font-weight: 600; margin-bottom: 16px;
+}
+
+.aidi-hero h1 { font-size: 3rem; font-weight: 900; color: #fff; margin: 0 0 16px; letter-spacing: -0.03em; }
+
+.aidi-gradient-text {
+  background: linear-gradient(135deg, #8b5cf6, #06b6d4, #6366f1);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.aidi-hero p { color: rgba(255,255,255,0.55); font-size: 16px; margin: 0 0 28px; line-height: 1.7; }
+
+.aidi-hero-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  border: none; border-radius: 12px; color: #fff;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(139,92,246,0.35); transition: all 0.3s;
+}
+
+/* SECTIONS */
+.aidi-section { padding: 60px 40px; }
+.aidi-section-alt { background: var(--bg-secondary); }
+.aidi-container { max-width: 1000px; margin: 0 auto; }
+
+.aidi-section-title {
+  font-size: 2rem; font-weight: 800; text-align: center;
+  margin: 0 0 36px; letter-spacing: -0.02em;
+}
+
+/* TEXT CARD */
+.aidi-text-card {
+  background: var(--bg-secondary); border: 1px solid var(--border-color);
+  border-radius: 18px; padding: 32px; max-width: 720px; margin: 0 auto;
+}
+
+.aidi-section:not(.aidi-section-alt) .aidi-text-card { background: var(--bg-secondary); }
+.aidi-section-alt .aidi-text-card { background: var(--bg-tertiary); }
+
+.aidi-text-card p {
+  font-size: 15px; color: var(--text-secondary);
+  line-height: 1.8; margin: 0 0 14px;
+}
+
+.aidi-text-card p:last-child { margin-bottom: 0; }
+
+/* STEPS */
+.aidi-steps { max-width: 680px; margin: 0 auto; }
+
+.aidi-step {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 20px; border-radius: 14px; margin-bottom: 12px;
+  transition: background 0.25s;
+}
+
+.aidi-step:hover { background: var(--bg-tertiary); }
+
+.aidi-step-num {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800;
+}
+
+.aidi-step-icon { font-size: 28px; flex-shrink: 0; }
+
+.aidi-step-content h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px; color: var(--text-primary); }
+.aidi-step-content p { font-size: 14px; color: var(--text-muted); margin: 0; line-height: 1.6; }
+
+/* ISSUES GRID */
+.aidi-issues-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.aidi-issue-card {
+  background: var(--bg-secondary); border: 1px solid var(--border-color);
+  border-radius: 16px; padding: 28px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aidi-section:not(.aidi-section-alt) .aidi-issue-card { background: var(--bg-secondary); }
+.aidi-section-alt .aidi-issue-card { background: var(--bg-tertiary); }
+
+.aidi-issue-card:hover {
+  border-color: rgba(99,102,241,0.3);
+  box-shadow: 0 12px 40px rgba(99,102,241,0.08);
+}
+
+.aidi-issue-emoji { font-size: 32px; display: block; margin-bottom: 12px; }
+.aidi-issue-card h3 { font-size: 16px; font-weight: 700; margin: 0 0 6px; color: var(--text-primary); }
+.aidi-issue-card p { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.6; }
+
+/* WHY GRID */
+.aidi-why-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.aidi-why-card {
+  background: var(--bg-tertiary); border: 1px solid var(--border-color);
+  border-radius: 16px; padding: 28px; text-align: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aidi-why-card:hover {
+  border-color: rgba(99,102,241,0.2);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+}
+
+.aidi-why-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin: 0 auto 16px;
+}
+
+.aidi-why-card h3 { font-size: 16px; font-weight: 700; margin: 0 0 6px; color: var(--text-primary); }
+.aidi-why-card p { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.6; }
+
+/* CTA */
+.aidi-cta-section {
+  padding: 60px 40px;
+  background: linear-gradient(135deg, #0f0f1a, #1a1a2e);
+}
+
+.aidi-cta {
+  text-align: center; max-width: 500px; margin: 0 auto;
+}
+
+.aidi-cta h2 { font-size: 1.8rem; font-weight: 900; color: #fff; margin: 0 0 12px; }
+.aidi-cta p { color: rgba(255,255,255,0.5); font-size: 15px; margin: 0 0 28px; }
+
+.aidi-cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  border: none; border-radius: 12px; color: #fff;
+  font-size: 16px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(139,92,246,0.35);
+}
+
+/* FOOTER */
+.aidi-footer {
+  padding: 20px 40px; text-align: center;
+  background: var(--bg-secondary); border-top: 1px solid var(--border-color);
+}
+
+.aidi-footer p { font-size: 13px; color: var(--text-muted); margin: 0; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .aidi-nav { padding: 12px 20px; }
+  .aidi-hero { padding: 50px 20px 40px; }
+  .aidi-hero h1 { font-size: 2rem; }
+  .aidi-section { padding: 40px 20px; }
+  .aidi-issues-grid, .aidi-why-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "client",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@babel/runtime": "^7.26.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^13.5.0",
+    "axios": "^1.10.0",
+    "cookie": "^1.0.2",
+    "dompurify": "^3.3.0",
+    "formik": "^2.4.6",
+    "framer-motion": "^12.38.0",
+    "html-webpack-plugin": "^5.5.0",
+    "jspdf": "^4.2.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-icons": "^5.5.0",
+    "react-router-dom": "^6.30.1",
+    "react-scripts": "^5.0.1",
+    "socket.io-client": "^4.8.1",
+    "web-vitals": "^2.1.4",
+    "yup": "^1.6.1"
+  },
+  "scripts": {
+    "start": "set NODE_OPTIONS=--max-old-space-size=4096 && node node_modules/react-scripts/bin/react-scripts.js start",
+    "build": "set NODE_OPTIONS=--max-old-space-size=8192 && node node_modules/react-scripts/bin/react-scripts.js build",
+    "test": "node node_modules/react-scripts/bin/react-scripts.js test",
+    "eject": "node node_modules/react-scripts/bin/react-scripts.js eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "overrides": {
+    "bfj": {
+      "jsonpath": "npm:jsonpath-plus@^10.2.0"
+    },
+    "@tootallnate/once": "^3.0.1",
+    "http-proxy-agent": "^7.0.0",
+    "jsdom": "^25.0.1",
+    "nth-check": "^2.1.1",
+    "css-select": "^5.1.0",
+    "svgo": "^3.3.2",
+    "postcss": "^8.4.49",
+    "serialize-javascript": "^7.0.3",
+    "terser-webpack-plugin": "^5.3.17",
+    "css-minimizer-webpack-plugin": "^5.0.1",
+    "workbox-webpack-plugin": "^7.3.0",
+    "rollup-plugin-terser": "^7.0.2",
+    "dompurify": "^3.3.0",
+    "picomatch": "^4.0.4"
+  }
+}

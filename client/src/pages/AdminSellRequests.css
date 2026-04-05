@@ -1,0 +1,523 @@
+/* ═══════════════════════════════════════
+   ADMIN SELL REQUESTS — PREMIUM DYNAMIC
+   ═══════════════════════════════════════ */
+
+.admin-sell-requests {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: var(--bg-primary);
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.admin-sell-requests .page-header { margin-bottom: 28px; }
+
+.admin-sell-requests .page-header h1 {
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin: 10px 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.subtitle { color: var(--text-secondary); font-size: 15px; margin: 5px 0; }
+
+.admin-sell-requests .back-button {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-bottom: 16px;
+}
+
+.admin-sell-requests .back-button:hover {
+  background: rgba(99,102,241,0.08);
+  border-color: rgba(99,102,241,0.2);
+  color: #818cf8;
+}
+
+/* Requests Grid */
+.requests-container { background: transparent; }
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  border: 1px dashed rgba(99,102,241,0.15);
+  font-weight: 500;
+}
+
+.requests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+/* Request Card */
+.request-card {
+  background: var(--bg-secondary);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid var(--border-color);
+  animation: cardSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.request-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(99,102,241,0.06);
+  border-color: rgba(99,102,241,0.15);
+}
+
+.card-header {
+  padding: 14px 18px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.request-card:hover .card-image img { transform: scale(1.05); }
+
+.no-image { color: var(--text-secondary); font-size: 14px; }
+
+.card-body { padding: 18px; }
+
+.card-body h3 {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin: 0 0 14px 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card-details { display: flex; flex-direction: column; gap: 8px; }
+
+.admin-sell-requests .detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.admin-sell-requests .detail-row:hover { transform: none; }
+
+.admin-sell-requests .detail-row .label { color: var(--text-secondary); font-weight: 500; }
+.admin-sell-requests .detail-row .value { color: var(--text-primary); font-weight: 600; }
+.admin-sell-requests .detail-row .value.price { color: #4ade80; font-size: 15px; font-weight: 700; }
+
+.card-footer {
+  padding: 14px 18px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-primary);
+}
+
+.admin-sell-requests .view-details-btn {
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(99,102,241,0.2);
+}
+
+.admin-sell-requests .view-details-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(99,102,241,0.35);
+}
+
+/* Status Badges */
+.admin-sell-requests .status-badge {
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.03em;
+}
+
+.status-pending { background: rgba(245,158,11,0.1); color: #fbbf24; box-shadow: 0 0 0 1px rgba(245,158,11,0.15); }
+.status-verification { background: rgba(59,130,246,0.1); color: #60a5fa; box-shadow: 0 0 0 1px rgba(59,130,246,0.15); }
+.status-proposed { background: rgba(6,182,212,0.1); color: #22d3ee; box-shadow: 0 0 0 1px rgba(6,182,212,0.15); }
+.status-accepted { background: rgba(34,197,94,0.1); color: #4ade80; box-shadow: 0 0 0 1px rgba(34,197,94,0.15); }
+.status-rejected { background: rgba(239,68,68,0.1); color: #f87171; box-shadow: 0 0 0 1px rgba(239,68,68,0.15); }
+.status-listed { background: rgba(168,85,247,0.1); color: #c084fc; box-shadow: 0 0 0 1px rgba(168,85,247,0.15); }
+.status-sold { background: rgba(59,130,246,0.1); color: #60a5fa; box-shadow: 0 0 0 1px rgba(59,130,246,0.15); }
+.featured-badge { background: rgba(245,158,11,0.1); color: #fbbf24; padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 600; }
+
+/* ═══ MODAL — PREMIUM ═══ */
+.admin-sell-requests .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+  animation: modalFadeIn 0.3s ease;
+}
+
+.admin-sell-requests .modal-content {
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(99,102,241,0.1);
+  animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-sell-requests .modal-content::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  border-radius: 20px 20px 0 0;
+}
+
+@keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalSlideUp { from { opacity: 0; transform: translateY(24px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.close-btn {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s;
+  z-index: 10;
+}
+
+.close-btn:hover { background: rgba(239,68,68,0.1); color: #f87171; transform: rotate(90deg); }
+
+.admin-sell-requests .modal-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-primary);
+  border-radius: 20px 20px 0 0;
+}
+
+.admin-sell-requests .modal-header h2 {
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.admin-sell-requests .modal-body { padding: 24px; }
+
+.section { margin-bottom: 28px; }
+
+.section h3 {
+  font-size: 1rem;
+  color: #818cf8;
+  margin: 0 0 16px 0;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+}
+
+/* Specs Grid */
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: all 0.25s;
+}
+
+.spec-item:hover { border-color: rgba(99,102,241,0.15); transform: translateX(3px); }
+
+.spec-label { color: var(--text-secondary); font-weight: 500; font-size: 13px; }
+.spec-value { color: var(--text-primary); font-weight: 600; font-size: 13px; }
+.spec-value.price { color: #4ade80; font-size: 15px; font-weight: 700; }
+
+.description {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  border-left: 3px solid #6366f1;
+}
+
+.description p { margin: 8px 0 0 0; color: var(--text-secondary); line-height: 1.6; }
+
+/* Contact Grid */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.contact-item {
+  padding: 12px 14px;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: all 0.25s;
+}
+
+.contact-item:hover { border-color: rgba(99,102,241,0.15); }
+.contact-item.full-width { grid-column: 1 / -1; }
+.contact-label { display: block; color: #818cf8; font-weight: 600; font-size: 10px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+.contact-value { display: block; color: var(--text-primary); font-weight: 600; font-size: 14px; }
+
+/* Images Grid */
+.images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.admin-sell-requests .laptop-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s;
+}
+
+.admin-sell-requests .laptop-image:hover { transform: scale(1.03); }
+
+/* Workflow Section */
+.workflow-section {
+  background: var(--bg-primary);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.action-box {
+  background: var(--bg-secondary);
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+  transition: all 0.25s;
+}
+
+.action-box:hover { border-color: rgba(99,102,241,0.12); }
+
+.action-box.danger {
+  border-color: rgba(239,68,68,0.2);
+  background: rgba(239,68,68,0.04);
+}
+
+.action-box h4 {
+  font-size: 15px;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.help-text { color: var(--text-secondary); font-size: 13px; margin: 0 0 16px 0; }
+
+.admin-sell-requests .form-group { margin-bottom: 16px; }
+
+.admin-sell-requests .form-group label {
+  display: block;
+  color: #818cf8;
+  font-weight: 600;
+  font-size: 11px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.admin-sell-requests .form-group input[type="text"],
+.admin-sell-requests .form-group input[type="number"],
+.admin-sell-requests .form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+}
+
+.admin-sell-requests .form-group input:focus,
+.admin-sell-requests .form-group textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+.admin-sell-requests .form-group textarea { resize: vertical; min-height: 80px; }
+
+.reason-input-group { display: flex; gap: 8px; margin-bottom: 8px; }
+.reason-input-group input { flex: 1; }
+
+.remove-btn {
+  background: rgba(239,68,68,0.08);
+  color: #f87171;
+  border: 1px solid rgba(239,68,68,0.15);
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.remove-btn:hover { background: linear-gradient(135deg,#ef4444,#dc2626); color: white; border-color: transparent; }
+
+.add-btn {
+  background: rgba(16,185,129,0.06);
+  color: #4ade80;
+  border: 1px dashed rgba(16,185,129,0.25);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.add-btn:hover { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.4); }
+
+.checkbox-label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.checkbox-label input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: #6366f1; }
+.checkbox-label span { color: var(--text-primary); font-weight: 500; font-size: 14px; }
+
+/* Action Buttons */
+.action-btn {
+  width: 100%;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 12px;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+  box-shadow: 0 4px 12px rgba(99,102,241,0.2);
+}
+
+.action-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99,102,241,0.35); }
+
+.action-btn.success {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  box-shadow: 0 4px 12px rgba(34,197,94,0.2);
+}
+
+.action-btn.success:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(34,197,94,0.35); }
+
+.action-btn.danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  box-shadow: 0 4px 12px rgba(239,68,68,0.2);
+}
+
+.action-btn.danger:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(239,68,68,0.35); }
+
+.action-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Info Box */
+.info-box {
+  background: rgba(59,130,246,0.06);
+  border: 1px solid rgba(59,130,246,0.15);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.info-box p { margin: 0; color: #60a5fa; font-weight: 500; font-size: 13px; }
+
+/* Rejection Info */
+.rejection-info {
+  background: rgba(239,68,68,0.04);
+  border: 1px solid rgba(239,68,68,0.15);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.rejection-info strong { display: block; color: #f87171; font-size: 12px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+.rejection-info p { margin: 0; color: #fca5a5; font-size: 14px; line-height: 1.5; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .requests-grid { grid-template-columns: 1fr; }
+  .specs-grid, .contact-grid { grid-template-columns: 1fr; }
+  .admin-sell-requests .modal-content { max-height: 95vh; border-radius: 16px; }
+  .admin-sell-requests .modal-header h2 { font-size: 1.1rem; }
+  .admin-sell-requests .page-header h1 { font-size: 1.4rem; }
+}

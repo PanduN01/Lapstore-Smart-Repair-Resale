@@ -1,0 +1,183 @@
+/* TechnicianSignup Page Styles */
+.technician-signup-page {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.technician-signup-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(16, 185, 129, 0.15) 0%, transparent 60%);
+  z-index: 0;
+}
+
+.technician-signup-container {
+  width: 100%;
+  max-width: 550px;
+  background: var(--bg-tertiary);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  padding: 40px;
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--border-color);
+}
+
+.signup-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.signup-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.signup-header p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.technician-signup-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row .input-box {
+  flex: 1;
+}
+
+.technician-signup-container .input-box {
+  margin-bottom: 18px;
+}
+
+.technician-signup-container .input-box input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.technician-signup-container .input-box input:focus {
+  border-color: var(--success);
+  background: var(--bg-secondary);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.technician-signup-container .input-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.technician-signup-container .btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--success), #059669);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  outline: none;
+}
+
+.technician-signup-container .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+  background: linear-gradient(135deg, #059669, #047857);
+}
+
+.technician-signup-container .btn:active {
+  transform: translateY(0);
+}
+
+.technician-signup-container .success-msg {
+  color: var(--success);
+  font-size: 14px;
+  margin-top: 15px;
+  text-align: center;
+  padding: 10px;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 8px;
+}
+
+.technician-signup-container .error-msg {
+  color: var(--danger);
+  font-size: 14px;
+  margin-top: 15px;
+  text-align: center;
+  padding: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 8px;
+}
+
+.technician-signup-container .link-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.technician-signup-container .link-container a {
+  color: var(--success);
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 5px;
+  transition: color 0.3s ease;
+}
+
+.technician-signup-container .link-container a:hover {
+  color: #059669;
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .technician-signup-container {
+    padding: 30px 20px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .signup-header h2 {
+    font-size: 24px;
+  }
+
+  .technician-signup-container .input-box input {
+    padding: 12px 14px;
+  }
+
+  .technician-signup-container .btn {
+    padding: 12px;
+    font-size: 15px;
+  }
+}

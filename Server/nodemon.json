@@ -1,0 +1,6 @@
+{
+  "watch": ["index.js", "routes/", "controllers/", "middleware/", "models/", "services/", "config/", "utils/"],
+  "ignore": ["node_modules/", "uploads/", "*.test.js", "test*", "seed*", "check*", "fix*", "clear*", "diagnose*", "backfill*", "migrate*", "reseed*", "trigger*", "create-*"],
+  "ext": "js,json",
+  "delay": "500"
+}

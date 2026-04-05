@@ -1,0 +1,319 @@
+/* ═══════════════════════════════════════
+   ADMIN LAPTOP PURCHASES — PREMIUM DYNAMIC
+   ═══════════════════════════════════════ */
+
+.admin-purchases-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Sidebar — hidden when embedded in admin dashboard */
+.sidebar {
+  width: 260px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  padding: 20px 0;
+}
+
+.sidebar .logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  padding: 0 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.sidebar nav ul { list-style: none; padding: 0; margin: 0; }
+
+.sidebar nav ul li {
+  padding: 12px 20px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border-left: 3px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sidebar nav ul li:hover {
+  background: linear-gradient(135deg, rgba(99,102,241,0.04), transparent);
+  color: var(--text-primary);
+}
+
+.sidebar nav ul li.active {
+  background: linear-gradient(135deg, rgba(99,102,241,0.08), transparent);
+  color: #818cf8;
+  border-left-color: #6366f1;
+  font-weight: 600;
+}
+
+/* ═══ MAIN AREA ═══ */
+.admin-purchases-main {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-y: auto;
+}
+
+.admin-purchases-main .dashboard-header { margin-bottom: 28px; }
+
+.admin-purchases-main .dashboard-header h3 {
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* ═══ STATS GRID ═══ */
+.admin-purchases-main .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.admin-purchases-main .stat-card {
+  background: var(--bg-secondary);
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-purchases-main .stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  border-radius: 16px 16px 0 0;
+}
+
+.admin-purchases-main .stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(99,102,241,0.06);
+  border-color: rgba(99,102,241,0.15);
+}
+
+.admin-purchases-main .stat-card h4 {
+  font-size: 11px;
+  color: #818cf8;
+  margin: 0 0 10px 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.admin-purchases-main .stat-card .stat-value {
+  font-size: 1.7rem;
+  color: var(--text-primary);
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+/* ═══ FILTERS ═══ */
+.filters-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.filters-section select,
+.filters-section input {
+  padding: 10px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+
+.filters-section select:focus,
+.filters-section input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+.clear-btn {
+  padding: 10px 20px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clear-btn:hover {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(99,102,241,0.25);
+}
+
+/* ═══ PURCHASES TABLE ═══ */
+.purchases-card {
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.purchases-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #a855f7);
+  border-radius: 20px 20px 0 0;
+}
+
+.purchases-card h2 {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin: 0 0 20px 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.purchases-card h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--border-color), transparent);
+}
+
+.purchases-table-wrapper { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border-color); }
+
+.purchases-table { width: 100%; border-collapse: collapse; }
+
+.purchases-table th {
+  background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.04));
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #818cf8;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.purchases-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.purchases-table tbody tr {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.purchases-table tbody tr:hover {
+  background: linear-gradient(135deg, rgba(99,102,241,0.04), rgba(139,92,246,0.02));
+}
+
+.purchases-table tbody tr:last-child td { border-bottom: none; }
+
+/* ═══ BADGES ═══ */
+.payment-badge {
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.payment-badge.upi { background: rgba(16,185,129,0.1); color: #4ade80; box-shadow: 0 0 0 1px rgba(16,185,129,0.15); }
+.payment-badge.credit-card { background: rgba(59,130,246,0.1); color: #60a5fa; box-shadow: 0 0 0 1px rgba(59,130,246,0.15); }
+.payment-badge.debit-card { background: rgba(139,92,246,0.1); color: #c084fc; box-shadow: 0 0 0 1px rgba(139,92,246,0.15); }
+.payment-badge.net-banking { background: rgba(245,158,11,0.1); color: #fbbf24; box-shadow: 0 0 0 1px rgba(245,158,11,0.15); }
+.payment-badge.cash-on-delivery { background: rgba(107,114,128,0.1); color: var(--text-secondary); box-shadow: 0 0 0 1px rgba(107,114,128,0.15); }
+.payment-badge.razorpay { background: rgba(14,165,233,0.1); color: #38bdf8; box-shadow: 0 0 0 1px rgba(14,165,233,0.15); }
+
+.admin-purchases-main .status-badge {
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.admin-purchases-main .status-badge.pending { background: rgba(245,158,11,0.1); color: #fbbf24; box-shadow: 0 0 0 1px rgba(245,158,11,0.15); }
+.admin-purchases-main .status-badge.processing { background: rgba(59,130,246,0.1); color: #60a5fa; box-shadow: 0 0 0 1px rgba(59,130,246,0.15); }
+.admin-purchases-main .status-badge.shipped { background: rgba(139,92,246,0.1); color: #c084fc; box-shadow: 0 0 0 1px rgba(139,92,246,0.15); }
+.admin-purchases-main .status-badge.delivered { background: rgba(16,185,129,0.1); color: #4ade80; box-shadow: 0 0 0 1px rgba(16,185,129,0.15); }
+.admin-purchases-main .status-badge.cancelled { background: rgba(239,68,68,0.1); color: #f87171; box-shadow: 0 0 0 1px rgba(239,68,68,0.15); }
+
+.no-purchases {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.03), rgba(139,92,246,0.02));
+  border-radius: 16px;
+  border: 1px dashed rgba(99,102,241,0.15);
+  font-weight: 500;
+}
+
+.admin-purchases-main .dashboard-footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  color: var(--text-secondary);
+  opacity: 0.4;
+  font-size: 13px;
+}
+
+.admin-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 1024px) {
+  .admin-purchases-main .stats-grid { grid-template-columns: 1fr; }
+  .admin-purchases-main { padding: 20px; }
+}
+
+@media (max-width: 768px) {
+  .admin-purchases-wrapper { flex-direction: column; }
+  .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-color); }
+  .filters-section { flex-direction: column; }
+  .filters-section select, .filters-section input, .clear-btn { width: 100%; }
+}

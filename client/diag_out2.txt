@@ -1,0 +1,35 @@
+
+> client@0.1.0 start
+> react-scripts --max_old_space_size=4096 start
+
+Attempting to bind to HOST environment variable: localhost
+If this was unintentional, check that you haven't mistakenly set it in your shell.
+Learn more here: https://cra.link/advanced-config
+
+(node:25384) [DEP_WEBPACK_DEV_SERVER_ON_AFTER_SETUP_MIDDLEWARE] DeprecationWarning: 'onAfterSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:25384) [DEP_WEBPACK_DEV_SERVER_ON_BEFORE_SETUP_MIDDLEWARE] DeprecationWarning: 'onBeforeSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+Starting the development server...
+
+Failed to compile.
+
+Module not found: Error: Can't resolve 'jspdf' in 'D:\Projects\LaptopSellingRepairBooking\client\src\pages'
+[1m[31mERROR[39m[22m in [1m./src/pages/PaymentHistory.js[39m[22m [1m[32m8:0-26[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'jspdf' in 'D:\Projects\LaptopSellingRepairBooking\client\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/utils/pdfGenerator.js[39m[22m [1m[32m3:0-26[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'jspdf' in 'D:\Projects\LaptopSellingRepairBooking\client\src\utils'[39m[22m
+
+webpack compiled with [1m[31m2 errors[39m[22m
+Compiling...
+Failed to compile.
+
+Module not found: Error: Can't resolve 'jspdf' in 'D:\Projects\LaptopSellingRepairBooking\client\src\pages'
+[1m[31mERROR[39m[22m in [1m./src/pages/PaymentHistory.js[39m[22m [1m[32m8:0-26[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'jspdf' in 'D:\Projects\LaptopSellingRepairBooking\client\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/utils/pdfGenerator.js[39m[22m [1m[32m3:0-26[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'jspdf' in 'D:\Projects\LaptopSellingRepairBooking\client\src\utils'[39m[22m
+
+webpack compiled with [1m[31m2 errors[39m[22m
+Terminate batch job (Y/N)? Terminate batch job (Y/N)? 

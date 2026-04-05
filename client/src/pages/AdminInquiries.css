@@ -1,0 +1,329 @@
+.ainq-page {
+  padding: 4px 0;
+}
+
+.ainq-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 12px;
+  color: var(--text-muted);
+}
+
+.ainq-spinner {
+  width: 32px; height: 32px;
+  border: 3px solid var(--border-color);
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: ainqSpin 0.7s linear infinite;
+}
+@keyframes ainqSpin { to { transform: rotate(360deg); } }
+
+/* ── Header ── */
+.ainq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.ainq-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ainq-header-icon {
+  font-size: 24px;
+  color: #6366f1;
+  background: rgba(99,102,241,0.1);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.ainq-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ainq-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.ainq-search-wrap {
+  position: relative;
+  width: 280px;
+}
+
+.ainq-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.ainq-search {
+  width: 100%;
+  padding: 10px 12px 10px 36px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+.ainq-search:focus { border-color: #6366f1; }
+
+/* ── Stats ── */
+.ainq-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ainq-stat {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ainq-stat-value {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.ainq-stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ainq-stat[data-color="blue"] .ainq-stat-value { color: #6366f1; }
+.ainq-stat[data-color="yellow"] .ainq-stat-value { color: #60a5fa; }
+.ainq-stat[data-color="orange"] .ainq-stat-value { color: #f59e0b; }
+.ainq-stat[data-color="gray"] .ainq-stat-value { color: #9ca3af; }
+
+/* ── Filters ── */
+.ainq-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.ainq-filter-btn {
+  padding: 8px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.ainq-filter-btn:hover { border-color: #6366f1; color: #6366f1; }
+
+.ainq-filter-btn.active {
+  background: rgba(99,102,241,0.1);
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+.ainq-filter-count {
+  font-size: 11px;
+  background: rgba(99,102,241,0.15);
+  color: #818cf8;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* ── Empty ── */
+.ainq-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.ainq-empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.ainq-empty h3 { margin: 0 0 6px; color: var(--text-primary); }
+.ainq-empty p { margin: 0; font-size: 13px; }
+
+/* ── Card list ── */
+.ainq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ainq-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ainq-card:hover {
+  border-color: #6366f1;
+  box-shadow: 0 4px 20px rgba(99,102,241,0.08);
+  transform: translateY(-1px);
+}
+
+.ainq-card-img {
+  width: 56px;
+  height: 42px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 22px;
+}
+
+.ainq-card-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.ainq-card-body { flex: 1; min-width: 0; }
+
+.ainq-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.ainq-card-laptop {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ainq-card-price {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.ainq-card-parties {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ainq-party {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ainq-party.buyer { color: #60a5fa; }
+.ainq-party.seller { color: #10b981; }
+.ainq-arrow { font-size: 12px; color: var(--text-muted); }
+
+.ainq-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ainq-last-msg {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ainq-admin-badge-sm {
+  font-size: 11px;
+}
+
+.ainq-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ainq-msg-count {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.ainq-status {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+
+.ainq-status-open { background: rgba(59,130,246,0.12); color: #60a5fa; }
+.ainq-status-in_progress { background: rgba(245,158,11,0.12); color: #f59e0b; }
+.ainq-status-closed { background: rgba(107,114,128,0.12); color: #9ca3af; }
+.ainq-status-converted { background: rgba(16,185,129,0.12); color: #10b981; }
+
+.ainq-date {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.ainq-card-action {
+  color: var(--text-muted);
+  font-size: 18px;
+  flex-shrink: 0;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.ainq-card:hover .ainq-card-action {
+  color: #6366f1;
+  background: rgba(99,102,241,0.08);
+}
+
+@media (max-width: 700px) {
+  .ainq-stats { grid-template-columns: repeat(2, 1fr); }
+  .ainq-header { flex-direction: column; align-items: flex-start; }
+  .ainq-search-wrap { width: 100%; }
+}

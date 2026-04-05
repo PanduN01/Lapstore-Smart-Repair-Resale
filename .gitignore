@@ -1,0 +1,145 @@
+# ─── Dependencies ───
+node_modules/
+package-lock.json
+
+# ─── Environment Variables (SENSITIVE - never commit) ───
+.env
+.env.local
+.env.production
+
+# ─── Build Output ───
+client/build/
+dist/
+
+# ─── Uploads (user-generated files) ───
+Server/uploads/
+
+# ─── Logs ───
+*.log
+npm-debug.log*
+
+# ─── OS Files ───
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── IDE/Editor ───
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── Debug & Test Files ───
+Server/debug-*.txt
+Server/test-results.txt
+Server/debug-output.txt
+Server/debug-results.txt
+
+# ─── Development Scripts (not needed in repo) ───
+Server/check-*.js
+Server/clear*.js
+Server/debug-*.js
+Server/diagnose-*.js
+Server/fix-*.js
+Server/create-test-*.js
+Server/create-sell-*.js
+Server/test*.js
+Server/trigger-*.js
+Server/backfill-*.js
+Server/migrate*.js
+Server/resend-*.js
+Server/checkBrands.js
+Server/checkRepairStatus.js
+Server/clearTechnicians.js
+Server/seedLaptops.js
+Server/seedAdmin.js
+Server/*.bat
+
+# ─── Root-level development artifacts ───
+*.bat
+test-*.html
+jsfiles.txt
+file path
+path to file
+remove-comments.js
+
+# ─── Development Documentation (cleanup artifacts) ───
+ACCEPTED_REQUESTS_FIXED.md
+ACCEPT_REPAIR_*.md
+ACCOUNT_SECURITY_*.md
+ACTIVE_REPAIRS_*.md
+ADMIN_DASHBOARD_*.md
+ADMIN_WORKFLOW_*.md
+ALL_FIXES_*.md
+ALL_ISSUES_*.md
+ALL_VULNERABILITIES_*.md
+API_FIX_*.md
+AUDIT_DOCUMENTATION_*.md
+BABEL_RUNTIME_*.md
+BACKEND_AUDIT_*.md
+BRAND_PAGES_*.md
+BUGS_FIXED.md
+CHECKLIST.md
+CLOUDINARY_*.md
+COMPLETE_*.md
+CSRF_*.md
+CWE_*.md
+DASHBOARD_*.md
+DATABASE_RESET_*.md
+DEBUG_REPORT.md
+EMAIL_*.md
+ESLINT_*.md
+EXACT_STEPS_*.md
+EXECUTIVE_SUMMARY.md
+FEATURE_NOW_ACTIVE.md
+FINAL_FIX_*.md
+FINAL_SUMMARY.md
+FIXES_*.md
+FIX_*.md
+FORGOT_PASSWORD_*.md
+FRONTEND_*.md
+FULL_PROJECT_*.md
+IMAGE_UPLOAD_*.md
+IMMEDIATE_FIX.md
+IMPLEMENTATION_*.md
+INBOX_*.md
+JSPDF_*.md
+LAPTOP_DETAILS_*.md
+LOGIN_*.md
+MARKETPLACE_*.md
+MARK_COMPLETED_*.md
+MISSING_NOTIFICATIONS_*.md
+NOTIFICATION_*.md
+PASSWORD_CHANGE_*.md
+PAYMENT_*.md
+PERFORMANCE_*.md
+PRICE_PROPOSAL_*.md
+PROFILESECTIONS_*.md
+PROFILE_*.md
+PROJECT_AUDIT_*.md
+PROPOSE_PRICE_*.md
+QUICK_*.md
+RAZORPAY_*.md
+REACT_PERFORMANCE_*.md
+README_PAYMENT_*.md
+README_REPAIR_*.md
+REPAIR_*.md
+RESEND_EMAIL_*.md
+RESET_QUICK_*.md
+RESTART_FRONTEND_*.md
+ROUTING_FLOW_*.md
+SECURITY_*.md
+SELL_*.md
+SERVER_*.md
+STARTUP_*.md
+SYSTEM_ARCHITECTURE.md
+TECHNICIAN_*.md
+TESTING_*.md
+TODO.md
+TROUBLESHOOTING.md
+TWO_STAGE_*.md
+USER_ACCEPT_*.md
+USER_DASHBOARD_*.md
+VIDEO_PLAYBACK_*.md
+VISUAL_FLOW.md
+WORKFLOW_*.md

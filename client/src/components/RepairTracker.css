@@ -1,0 +1,92 @@
+.repair-tracker {
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.tracker-steps {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+}
+
+.tracker-step-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.tracker-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+.tracker-step.completed .step-circle {
+  background: #28a745;
+  color: white;
+}
+
+.step-label {
+  font-size: 12px;
+  text-align: center;
+  color: #666;
+  max-width: 100px;
+}
+
+.tracker-step.completed .step-label {
+  color: #28a745;
+  font-weight: 500;
+}
+
+.step-line {
+  flex: 1;
+  height: 3px;
+  background: #e0e0e0;
+  margin: 0 10px;
+  margin-bottom: 30px;
+  transition: all 0.3s ease;
+}
+
+.step-line.completed {
+  background: #28a745;
+}
+
+@media (max-width: 768px) {
+  .tracker-steps {
+    flex-direction: column;
+  }
+
+  .tracker-step-wrapper {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .step-line {
+    width: 3px;
+    height: 40px;
+    margin: 10px 0;
+  }
+
+  .step-label {
+    max-width: 200px;
+  }
+}

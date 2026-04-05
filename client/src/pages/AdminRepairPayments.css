@@ -1,0 +1,234 @@
+/* ═══════════════════════════════════════
+   ADMIN REPAIR PAYMENTS — PREMIUM DYNAMIC
+   ═══════════════════════════════════════ */
+
+.admin-repair-payments-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding: 32px 40px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.payments-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.payments-container h1 {
+  color: var(--text-primary);
+  margin-bottom: 28px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ═══ STATS GRID ═══ */
+.admin-repair-payments-page .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.admin-repair-payments-page .stat-card {
+  background: var(--bg-secondary);
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-repair-payments-page .stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  border-radius: 16px 16px 0 0;
+}
+
+.admin-repair-payments-page .stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(99,102,241,0.06);
+  border-color: rgba(99,102,241,0.15);
+}
+
+.admin-repair-payments-page .stat-card h3 {
+  color: #818cf8;
+  font-size: 11px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.admin-repair-payments-page .stat-value {
+  color: var(--text-primary);
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+/* ═══ FILTERS ═══ */
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filters select {
+  padding: 10px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+
+.filters select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+/* ═══ TABLE ═══ */
+.table-container {
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+  position: relative;
+  animation: cardFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.table-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #a855f7);
+  border-radius: 20px 20px 0 0;
+}
+
+.payments-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.payments-table thead {
+  background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.04));
+}
+
+.payments-table th {
+  font-weight: 600;
+  font-size: 11px;
+  color: #818cf8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.payments-table td {
+  color: var(--text-primary);
+  font-size: 13px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.payments-table tbody tr {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.payments-table tbody tr:hover {
+  background: linear-gradient(135deg, rgba(99,102,241,0.04), rgba(139,92,246,0.02));
+}
+
+.payments-table tbody tr:last-child td { border-bottom: none; }
+
+/* ═══ BADGES ═══ */
+.admin-repair-payments-page .badge {
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.03em;
+}
+
+.admin-repair-payments-page .badge.paid {
+  background: rgba(16,185,129,0.1);
+  color: #4ade80;
+  box-shadow: 0 0 0 1px rgba(16,185,129,0.15);
+}
+
+.admin-repair-payments-page .badge.pending {
+  background: rgba(245,158,11,0.1);
+  color: #fbbf24;
+  box-shadow: 0 0 0 1px rgba(245,158,11,0.15);
+}
+
+.admin-repair-payments-page .badge.failed {
+  background: rgba(239,68,68,0.1);
+  color: #f87171;
+  box-shadow: 0 0 0 1px rgba(239,68,68,0.15);
+}
+
+/* ═══ BUTTONS ═══ */
+.release-btn {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+  border: none;
+  padding: 7px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(99,102,241,0.2);
+}
+
+.release-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(99,102,241,0.35);
+}
+
+.paid-text { color: #4ade80; font-weight: 600; font-size: 13px; }
+
+.admin-repair-payments-page .empty-state {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.03), rgba(139,92,246,0.02));
+  border-radius: 16px;
+  border: 1px dashed rgba(99,102,241,0.15);
+  font-weight: 500;
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 768px) {
+  .admin-repair-payments-page { padding: 20px; }
+  .payments-container h1 { font-size: 1.4rem; }
+  .admin-repair-payments-page .stats-grid { grid-template-columns: 1fr; }
+  .filters { flex-direction: column; }
+  .table-container { overflow-x: scroll; border-radius: 16px; }
+  .payments-table { min-width: 900px; }
+}

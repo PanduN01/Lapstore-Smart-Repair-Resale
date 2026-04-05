@@ -1,0 +1,122 @@
+.technician-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f0f4f8;
+}
+
+/* Technician Sidebar */
+.technician-sidebar {
+  width: 250px;
+  background: #2d3748;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+}
+
+.technician-sidebar .sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid #4a5568;
+}
+
+.technician-sidebar .sidebar-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #48bb78;
+}
+
+.technician-sidebar .sidebar-nav {
+  flex: 1;
+  padding: 20px 0;
+}
+
+.technician-sidebar .sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.technician-sidebar .sidebar-nav li {
+  padding: 14px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s;
+  color: #a0aec0;
+}
+
+.technician-sidebar .sidebar-nav li:hover {
+  background: #4a5568;
+  color: white;
+}
+
+.technician-sidebar .sidebar-nav li.active {
+  background: #48bb78;
+  color: white;
+}
+
+.technician-sidebar .nav-icon {
+  margin-right: 12px;
+  font-size: 1.1rem;
+}
+
+.technician-sidebar .sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid #4a5568;
+}
+
+.technician-sidebar .logout-btn {
+  width: 100%;
+  padding: 10px;
+  background: #e53e3e;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.technician-sidebar .logout-btn:hover {
+  background: #c53030;
+}
+
+/* Technician Main Content */
+.technician-main {
+  flex: 1;
+  margin-left: 250px;
+  display: flex;
+  flex-direction: column;
+}
+
+.technician-header-bar {
+  background: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.technician-header-bar .header-title h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #2d3748;
+}
+
+.technician-header-bar .header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.technician-header-bar .header-user span {
+  font-weight: 500;
+  color: #2d3748;
+}
+
+.technician-content {
+  flex: 1;
+  padding: 30px;
+}
