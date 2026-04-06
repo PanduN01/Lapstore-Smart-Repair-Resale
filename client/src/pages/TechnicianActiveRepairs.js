@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiArrowLeft, FiPlay, FiCheck, FiClock, FiTool, FiCheckCircle, FiLock, FiUser, FiMail, FiCalendar, FiDollarSign, FiAlertCircle, FiActivity } from 'react-icons/fi';
+import { FiArrowLeft, FiPlay, FiCheck, FiClock, FiTool, FiCheckCircle, FiLock, FiUser, FiMail, FiCalendar, FiDollarSign, FiAlertCircle, FiActivity, FiSearch } from 'react-icons/fi';
 import api from '../config/api';
 import './TechnicianActiveRepairs.css';
 
