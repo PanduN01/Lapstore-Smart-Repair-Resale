@@ -25,10 +25,10 @@
     "yup": "^1.6.1"
   },
   "scripts": {
-    "start": "set NODE_OPTIONS=--max-old-space-size=4096 && node node_modules/react-scripts/bin/react-scripts.js start",
-    "build": "set NODE_OPTIONS=--max-old-space-size=8192 && node node_modules/react-scripts/bin/react-scripts.js build",
-    "test": "node node_modules/react-scripts/bin/react-scripts.js test",
-    "eject": "node node_modules/react-scripts/bin/react-scripts.js eject"
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [
